@@ -14,36 +14,8 @@
   padding-right: 24px;
 }
 
-.footer__logo-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.footer__brand .logo {
   margin-bottom: 20px;
-}
-
-.footer__logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--color-accent), #1a6fd4);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1rem;
-}
-
-.footer__title {
-  color: white;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.footer__motto {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-  font-style: italic;
 }
 
 .footer__desc {

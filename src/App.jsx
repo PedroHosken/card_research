@@ -6,7 +6,6 @@ import WhatsAppButton from './components/WhatsAppButton'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Sobre from './pages/Sobre'
-import Pesquisas from './pages/Pesquisas'
 import CorpoClinico from './pages/CorpoClinico'
 import Participe from './pages/Participe'
 
@@ -42,7 +41,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sobre" element={<Sobre />} />
-          <Route path="/pesquisas" element={<Pesquisas />} />
           <Route path="/corpo-clinico" element={<CorpoClinico />} />
           <Route path="/participe" element={<Participe />} />
         </Routes>

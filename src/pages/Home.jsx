@@ -14,45 +14,64 @@ import {
   FiClipboard,
   FiUserCheck,
   FiCalendar,
+  FiAlertTriangle,
+  FiDroplet,
+  FiThermometer,
+  FiTrendingUp,
+  FiPhone,
+  FiMail,
+  FiMapPin,
+  FiInstagram,
 } from 'react-icons/fi'
 import { FaWhatsapp, FaQuoteLeft } from 'react-icons/fa'
-import { openStudies, testimonials, togetherArticles } from '../data/articles'
+import { testimonials } from '../data/articles'
+import { contact, conditions, site, whatsappLink } from '../data/site'
+import Photo from '../components/Photo'
 import './Home.css'
 
-const WHATSAPP_LINK =
-  'https://wa.me/5531997805010?text=' +
-  encodeURIComponent('Olá! Tenho interesse em participar de uma pesquisa clínica da CardResearch.')
+const WHATSAPP_LINK = whatsappLink(
+  'Olá! Preciso de acompanhamento cardiológico e gostaria de falar com a equipe da CardioLab.'
+)
+
+const conditionIcons = {
+  heart: <FiHeart />,
+  activity: <FiActivity />,
+  alert: <FiAlertTriangle />,
+  droplet: <FiDroplet />,
+  thermometer: <FiThermometer />,
+  scale: <FiTrendingUp />,
+}
 
 const stats = [
-  { value: '6+', label: 'Publicações em revistas top', icon: <FiFileText /> },
+  { value: site.yearsActive, label: 'Anos de pesquisa clínica', icon: <FiActivity /> },
   { value: '2022', label: 'Prêmio David Sackett', icon: <FiAward /> },
-  { value: '10k+', label: 'Pacientes em estudos', icon: <FiActivity /> },
-  { value: '1º', label: 'Grupo brasileiro premiado', icon: <FiAward /> },
+  { value: '10k+', label: 'Pacientes em estudos', icon: <FiUsers /> },
+  { value: '6+', label: 'Publicações no NEJM e Lancet', icon: <FiFileText /> },
 ]
 
 const benefits = [
   {
     icon: <FiHeart />,
-    title: 'Acesso a Tratamentos Inovadores',
-    desc: 'Tenha acesso a medicamentos e terapias de ponta antes de estarem disponíveis no mercado.',
+    title: 'Acompanhamento Cardiológico',
+    desc: 'Equipe especializada acompanha de perto a saúde do coração durante todo o estudo.',
     color: '#ef4444',
   },
   {
     icon: <FiDollarSign />,
     title: 'Sem Nenhum Custo',
-    desc: 'Todos os exames, consultas e medicamentos do estudo são totalmente gratuitos para o participante.',
+    desc: 'Exames, consultas e medicamentos do estudo são totalmente gratuitos para o participante.',
     color: '#10b981',
   },
   {
     icon: <FiShield />,
-    title: 'Acompanhamento Médico Premium',
-    desc: 'Equipe médica especializada acompanha sua saúde de perto durante todo o estudo.',
-    color: '#2d8cf0',
+    title: 'Segurança e Ética',
+    desc: 'Estudos aprovados por Comitês de Ética e órgãos regulatórios, com rigor científico.',
+    color: '#2a9fd6',
   },
   {
     icon: <FiUsers />,
     title: 'Contribua para a Ciência',
-    desc: 'Ajude milhares de pessoas ao contribuir para descobertas que mudam a medicina mundial.',
+    desc: 'Sua participação ajuda a desenvolver novos tratamentos e a salvar vidas no mundo todo.',
     color: '#8b5cf6',
   },
 ]
@@ -61,36 +80,22 @@ const steps = [
   {
     icon: <FiClipboard />,
     step: '01',
-    title: 'Cadastre-se',
-    desc: 'Preencha o formulário ou entre em contato pelo WhatsApp com seus dados básicos.',
+    title: 'Indique ou cadastre-se',
+    desc: 'Entre em contato pelo WhatsApp, telefone ou formulário com os dados básicos do paciente.',
   },
   {
     icon: <FiUserCheck />,
     step: '02',
     title: 'Avaliação Médica',
-    desc: 'Nossa equipe avalia seu perfil e verifica se você se enquadra nos critérios do estudo.',
+    desc: 'Nossa equipe avalia o perfil e verifica se existe um protocolo de pesquisa adequado.',
   },
   {
     icon: <FiCalendar />,
     step: '03',
     title: 'Início do Estudo',
-    desc: 'Após aprovação, você começa a participar com acompanhamento médico completo e gratuito.',
+    desc: 'Após aprovação, começa o acompanhamento médico completo e gratuito.',
   },
 ]
-
-function JournalBadge({ name }) {
-  const colors = {
-    'New England Journal of Medicine': { bg: '#dc262615', text: '#dc2626' },
-    'The Lancet': { bg: '#2d8cf015', text: '#2d8cf0' },
-    'Gates Open Research': { bg: '#10b98115', text: '#10b981' },
-  }
-  const c = colors[name] || { bg: '#5a657815', text: '#5a6578' }
-  return (
-    <span className="journal-badge" style={{ background: c.bg, color: c.text }}>
-      {name}
-    </span>
-  )
-}
 
 export default function Home() {
   return (
@@ -100,41 +105,45 @@ export default function Home() {
         <div className="hero__bg" />
         <div className="hero__content container">
           <div className="hero__text">
-            <span className="hero__label">Pesquisas Clínicas com Vagas Abertas</span>
+            <span className="hero__label">{site.tagline}</span>
             <h1 className="hero__title">
-              Participe de pesquisas que{' '}
-              <span className="hero__highlight">salvam vidas</span>
+              Você ou alguém próximo precisa de{' '}
+              <span className="hero__highlight">acompanhamento cardiológico?</span>
             </h1>
             <p className="hero__subtitle">
-              A CardResearch conduz estudos clínicos de alto impacto publicados no NEJM e Lancet.
-              Participe gratuitamente e tenha acesso a tratamentos inovadores com acompanhamento
-              médico de excelência.
+              Cuidamos do seu coração através da <strong>ciência</strong>, do{' '}
+              <strong>cuidado</strong> e da <strong>esperança</strong>. Há mais de 20 anos a
+              CardioLab acompanha pacientes com doenças cardiovasculares e outras condições
+              clínicas, com a equipe do Dr. Gilmar Reis. Identifique-se e fale com a gente.
             </p>
             <div className="hero__actions">
-              <Link to="/participe" className="btn btn-primary btn--lg">
-                Quero Participar <FiArrowRight />
-              </Link>
-              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-                <FaWhatsapp /> WhatsApp
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn--lg">
+                <FaWhatsapp /> Falar no WhatsApp
               </a>
+              <Link to="/participe" className="btn btn-primary btn--lg">
+                Entrar em contato <FiArrowRight />
+              </Link>
             </div>
             <div className="hero__trust">
               <FiCheckCircle />
-              <span>100% gratuito — Acompanhamento médico completo</span>
+              <span>100% gratuito · participação voluntária · acompanhamento médico</span>
             </div>
           </div>
 
           <div className="hero__award">
             <div className="hero__award-card">
-              <div className="hero__award-pulse" />
-              <span className="hero__award-badge">Recrutando Agora</span>
-              <h3>Pesquisas com Vagas Abertas</h3>
+              <div className="hero__doctor-photo">
+                <Photo src="/images/dr-gilmar.jpg" alt="Dr. Gilmar Reis" initials="GR" />
+                <span className="hero__award-badge">Pesquisador responsável</span>
+              </div>
+              <h3>{site.lead}</h3>
+              <p className="hero__doctor-role">{site.leadRole}</p>
               <p>
-                Temos estudos recrutando pacientes em diversas áreas. Consulte os critérios e
-                inscreva-se gratuitamente.
+                Líder da equipe e do TOGETHER Trial — primeiro brasileiro a receber o prêmio
+                David Sackett, o "Nobel" dos ensaios clínicos.
               </p>
-              <Link to="/pesquisas" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                Ver Pesquisas <FiArrowRight />
+              <Link to="/corpo-clinico" className="btn btn-primary" style={{ width: '100%' }}>
+                Conheça a equipe <FiArrowRight />
               </Link>
             </div>
           </div>
@@ -151,14 +160,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="section benefits">
+      {/* Conditions — foco da indicação */}
+      <section className="section conditions">
         <div className="container">
-          <div className="benefits__header">
-            <span className="section-label">Por que Participar?</span>
-            <h2 className="section-title">Benefícios para Você</h2>
-            <p className="section-subtitle">
-              Ao participar de uma pesquisa clínica, você recebe cuidado médico de alto nível
+          <div className="conditions__header text-center">
+            <span className="section-label" style={{ justifyContent: 'center' }}>Você se identifica?</span>
+            <h2 className="section-title">Algum destes sinais faz parte da sua vida?</h2>
+            <p className="section-subtitle" style={{ margin: '0 auto' }}>
+              Se você — ou alguém que você conhece — convive com alguma destas condições,
+              a nossa equipe pode ajudar. Veja se você se identifica:
+            </p>
+          </div>
+          <div className="conditions__grid">
+            {conditions.map((c, i) => (
+              <div key={i} className="condition-card fade-in">
+                <span className="condition-card__icon">{conditionIcons[c.icon]}</span>
+                <span className="condition-card__label">{c.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="conditions__cta">
+            <p>Se você se identificou com algum desses sinais, <strong>entre em contato conosco</strong> — é simples e gratuito.</p>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn--lg">
+              Quero falar com a equipe <FiArrowRight />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="section benefits section--alt">
+        <div className="container">
+          <div className="benefits__header text-center">
+            <span className="section-label" style={{ justifyContent: 'center' }}>Por que a CardioLab?</span>
+            <h2 className="section-title">O que você recebe ao nos procurar</h2>
+            <p className="section-subtitle" style={{ margin: '0 auto' }}>
+              Quem é acompanhado pela nossa equipe recebe cuidado médico de alto nível, sem custo,
               e contribui diretamente para avanços na saúde de milhões de pessoas.
             </p>
           </div>
@@ -181,8 +218,8 @@ export default function Home() {
         <div className="container">
           <div className="text-center">
             <span className="section-label" style={{ justifyContent: 'center' }}>Como Funciona</span>
-            <h2 className="section-title" style={{ textAlign: 'center' }}>3 Passos para Participar</h2>
-            <p className="section-subtitle" style={{ textAlign: 'center', margin: '0 auto 60px' }}>
+            <h2 className="section-title">3 Passos Simples</h2>
+            <p className="section-subtitle" style={{ margin: '0 auto 56px' }}>
               O processo é simples, rápido e totalmente gratuito.
             </p>
           </div>
@@ -205,49 +242,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Open Studies */}
-      <section className="section open-studies">
-        <div className="container">
-          <span className="section-label">Pesquisas Abertas</span>
-          <h2 className="section-title">Estudos Recrutando Pacientes</h2>
-          <p className="section-subtitle" style={{ marginBottom: 48 }}>
-            Veja as pesquisas com vagas abertas e verifique se você se enquadra nos critérios.
-          </p>
-          <div className="studies__grid">
-            {openStudies.map((study) => (
-              <div key={study.id} className="study-card fade-in">
-                <div className="study-card__top">
-                  <span className="study-card__area">{study.area}</span>
-                  <span className="study-card__status">{study.status}</span>
-                </div>
-                <h3 className="study-card__title">{study.title}</h3>
-                <p className="study-card__desc">{study.description}</p>
-                <div className="study-card__criteria">
-                  <strong>Critérios principais:</strong>
-                  <ul>
-                    {study.criteria.map((c, i) => (
-                      <li key={i}><FiCheckCircle /> {c}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="study-card__footer">
-                  <span className="study-card__spots">{study.spots}</span>
-                  <Link to="/participe" className="btn btn-primary btn--sm">
-                    Quero Participar <FiArrowRight />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials */}
       <section className="section testimonials">
         <div className="container">
           <div className="text-center">
             <span className="section-label" style={{ justifyContent: 'center' }}>Depoimentos</span>
-            <h2 className="section-title" style={{ textAlign: 'center' }}>O que Dizem Nossos Participantes</h2>
+            <h2 className="section-title">O que Dizem Nossos Participantes</h2>
           </div>
           <div className="testimonials__grid">
             {testimonials.map((t) => (
@@ -255,9 +255,7 @@ export default function Home() {
                 <FaQuoteLeft className="testimonial-card__quote" />
                 <p className="testimonial-card__text">{t.text}</p>
                 <div className="testimonial-card__author">
-                  <div className="testimonial-card__avatar">
-                    {t.name.charAt(0)}
-                  </div>
+                  <div className="testimonial-card__avatar">{t.name.charAt(0)}</div>
                   <div>
                     <strong>{t.name}</strong>
                     <span>{t.age} anos • {t.study}</span>
@@ -282,7 +280,8 @@ export default function Home() {
                 <h2 className="trust-banner__title">Prêmio David Sackett 2022</h2>
                 <p className="trust-banner__desc">
                   Primeiro grupo brasileiro a receber o prêmio mais importante da Medicina Baseada
-                  em Evidências — o "Nobel" dos ensaios clínicos. Suas informações estão nas melhores mãos.
+                  em Evidências — o "Nobel" dos ensaios clínicos. Suas informações estão nas
+                  melhores mãos.
                 </p>
               </div>
             </div>
@@ -298,50 +297,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Publications (compact) */}
-      <section className="section together">
+      {/* Contato */}
+      <section className="section home-contact" id="contato">
         <div className="container">
-          <div className="together__header">
-            <span className="section-label">Credibilidade</span>
-            <h2 className="section-title">Publicações em Revistas de Alto Impacto</h2>
-            <p className="section-subtitle">
-              Nossos resultados são publicados nas revistas científicas mais prestigiadas do mundo.
-              Você está em boas mãos.
-            </p>
-          </div>
-          <div className="together__grid">
-            {togetherArticles.slice(0, 3).map((article) => (
-              <article key={article.id} className="article-card">
-                <div className="article-card__top">
-                  <JournalBadge name={article.journal} />
-                  <span className="article-card__tag">{article.tag}</span>
-                </div>
-                <h3 className="article-card__title">{article.title}</h3>
-                <p className="article-card__desc">{article.description}</p>
-                <div className="article-card__footer">
-                  <span className="article-card__year">{article.year}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="home-contact__grid">
+            <div className="home-contact__info">
+              <span className="section-label">Entre em Contato</span>
+              <h2 className="section-title">Fale com a nossa equipe</h2>
+              <p className="home-contact__lead">
+                Nossa equipe poderá verificar se existe algum protocolo de pesquisa adequado ao
+                perfil do paciente. A participação é sempre voluntária e cada caso é cuidadosamente
+                avaliado pela equipe médica.
+              </p>
 
-      {/* Final CTA */}
-      <section className="final-cta">
-        <div className="container">
-          <h2 className="final-cta__title">Pronto para participar?</h2>
-          <p className="final-cta__desc">
-            Inscreva-se agora em uma de nossas pesquisas clínicas. É gratuito, seguro e você
-            estará contribuindo para a ciência que salva vidas.
-          </p>
-          <div className="final-cta__actions">
-            <Link to="/participe" className="btn btn-primary btn--lg">
-              Quero Participar <FiArrowRight />
-            </Link>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-              <FaWhatsapp /> Falar pelo WhatsApp
-            </a>
+              <div className="home-contact__items">
+                <a className="home-contact__item" href={contact.phoneMobileHref}>
+                  <span className="home-contact__icon"><FaWhatsapp /></span>
+                  <span>
+                    <strong>WhatsApp</strong>
+                    {contact.phoneMobile}
+                  </span>
+                </a>
+                <a className="home-contact__item" href={contact.phoneFixedHref}>
+                  <span className="home-contact__icon"><FiPhone /></span>
+                  <span>
+                    <strong>Telefone</strong>
+                    {contact.phoneFixed}
+                  </span>
+                </a>
+                <a className="home-contact__item" href={contact.emailHref}>
+                  <span className="home-contact__icon"><FiMail /></span>
+                  <span>
+                    <strong>E-mail</strong>
+                    {contact.email}
+                  </span>
+                </a>
+                <div className="home-contact__item">
+                  <span className="home-contact__icon"><FiMapPin /></span>
+                  <span>
+                    <strong>Endereço</strong>
+                    {contact.address}
+                  </span>
+                </div>
+              </div>
+
+              <div className="home-contact__socials">
+                <span>Siga nas redes:</span>
+                <a href={contact.instagramLabUrl} target="_blank" rel="noopener noreferrer">
+                  <FiInstagram /> @{contact.instagramLab}
+                </a>
+                <a href={contact.instagramDoctorUrl} target="_blank" rel="noopener noreferrer">
+                  <FiInstagram /> @{contact.instagramDoctor}
+                </a>
+              </div>
+            </div>
+
+            <div className="home-contact__cta-card">
+              <FiHeart className="home-contact__cta-icon" />
+              <h3>Sua indicação pode transformar a vida de alguém</h3>
+              <p>
+                Conhece alguém com problemas cardíacos, diabetes, colesterol elevado ou histórico
+                de infarto? Fale com a gente — é rápido e gratuito.
+              </p>
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn--lg" style={{ width: '100%' }}>
+                <FaWhatsapp /> Falar no WhatsApp
+              </a>
+              <Link to="/participe" className="btn btn-outline" style={{ width: '100%', borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}>
+                Preencher formulário
+              </Link>
+            </div>
           </div>
         </div>
       </section>

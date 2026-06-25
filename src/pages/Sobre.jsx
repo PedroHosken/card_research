@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FiAward, FiTarget, FiGlobe, FiHeart, FiArrowRight } from 'react-icons/fi'
+import Photo from '../components/Photo'
 import './Pages.css'
 
 const values = [
@@ -40,7 +41,7 @@ export default function Sobre() {
         <div className="page-hero__bg" />
         <div className="container page-hero__content">
           <span className="hero__label">Quem Somos</span>
-          <h1 className="page-hero__title">Sobre a CardResearch</h1>
+          <h1 className="page-hero__title">Sobre a CardioLab</h1>
           <p className="page-hero__subtitle">
             Um grupo de pesquisa clínica dedicado a transformar a saúde pública no Brasil e no
             mundo, através de ensaios clínicos rigorosos e publicações de alto impacto.
@@ -55,9 +56,16 @@ export default function Sobre() {
               <span className="section-label">Nossa Missão</span>
               <h2 className="section-title">Ciência que Transforma Vidas</h2>
               <p>
-                A CardResearch é um grupo de pesquisa clínica sediado em Belo Horizonte, Minas
-                Gerais. Nossa missão é conduzir ensaios clínicos de alta qualidade que geram
-                evidências confiáveis para a tomada de decisões em saúde pública.
+                A CardioLab é um grupo de pesquisa clínica sediado em Belo Horizonte, Minas
+                Gerais, que atua há <strong>mais de 20 anos</strong> contribuindo para estudos
+                nacionais e internacionais que auxiliam no desenvolvimento de novos tratamentos e
+                avanços na medicina.
+              </p>
+              <p>
+                Liderada pelo <strong>Dr. Gilmar Reis</strong>, cardiologista e pesquisador
+                clínico, a equipe realiza o acompanhamento de pacientes com doenças
+                cardiovasculares e outras condições clínicas, sempre seguindo rigorosos critérios
+                éticos e científicos aprovados pelos órgãos regulatórios.
               </p>
               <p>
                 Com o lema <strong>"qui immutat scientia"</strong> (aquele que transforma pela
@@ -71,6 +79,9 @@ export default function Sobre() {
               </p>
             </div>
             <div className="page-intro__side">
+              <div className="about-photo">
+                <Photo src="/images/equipe.jpg" alt="Equipe CardioLab" initials="CR" />
+              </div>
               <div className="about-highlight-card">
                 <FiAward className="about-highlight-card__icon" />
                 <h3>David Sackett Award</h3>
@@ -122,7 +133,7 @@ export default function Sobre() {
       <section className="page-cta">
         <div className="container" style={{ textAlign: 'center' }}>
           <h2>Conheça nosso Corpo Clínico</h2>
-          <p>Descubra os profissionais que fazem a CardResearch acontecer.</p>
+          <p>Descubra os profissionais que fazem a CardioLab acontecer.</p>
           <Link to="/corpo-clinico" className="btn btn-primary">
             Corpo Clínico <FiArrowRight />
           </Link>

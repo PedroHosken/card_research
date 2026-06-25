@@ -1,0 +1,66 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(42, 159, 214, 0.25));
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.logo__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.logo__name-accent {
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.logo__motto {
+  font-size: 0.66rem;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.logo--light .logo__name {
+  color: #ffffff;
+}
+
+.logo--light .logo__name-accent {
+  color: var(--color-accent);
+}
+
+.logo--light .logo__motto {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.logo--dark .logo__name {
+  color: var(--color-primary);
+}
+
+.logo--dark .logo__name-accent {
+  color: var(--color-accent);
+}
+
+.logo--dark .logo__motto {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 400px) {
+  .logo__name {
+    font-size: 1.05rem;
+  }
+}

@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom'
-import { FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone, FiClock } from 'react-icons/fi'
+import { FiInstagram, FiMail, FiMapPin, FiPhone, FiClock } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
+import Logo from './Logo'
+import { contact, whatsappLink } from '../data/site'
 import './Footer.css'
+
+const WHATSAPP_LINK = whatsappLink('Olá! Gostaria de mais informações sobre as pesquisas da CardioLab.')
 
 export default function Footer() {
   return (
@@ -8,70 +13,66 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <div className="footer__logo-row">
-              <span className="footer__logo">CR</span>
-              <div>
-                <h3 className="footer__title">CardResearch</h3>
-                <p className="footer__motto">qui immutat scientia</p>
-              </div>
-            </div>
+            <Logo size={44} variant="light" />
             <p className="footer__desc">
-              Grupo de pesquisa clínica focado em ensaios clínicos randomizados de alta qualidade,
-              contribuindo para a medicina baseada em evidências no Brasil e no mundo.
+              Centro de pesquisa clínica e cardiologia liderado pelo Dr. Gilmar Reis. Há mais de
+              20 anos transformando vidas através da ciência, do cuidado e da esperança.
             </p>
             <div className="footer__socials">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a href={contact.instagramLabUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram @cardiolab_bh">
                 <FiInstagram />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <FiLinkedin />
+              <a href={contact.instagramDoctorUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram @drgilmarreis">
+                <FiInstagram />
               </a>
-              <a href="mailto:contato@cardresearch.org" aria-label="Email">
+              <a href={contact.emailHref} aria-label="Email">
                 <FiMail />
+              </a>
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <FaWhatsapp />
               </a>
             </div>
           </div>
 
           <div className="footer__col">
             <h4>Navegação</h4>
-            <Link to="/">Home</Link>
+            <Link to="/">Início</Link>
             <Link to="/sobre">Sobre</Link>
-            <Link to="/pesquisas">Pesquisas Abertas</Link>
-            <Link to="/corpo-clinico">Corpo Clínico</Link>
-            <Link to="/participe">Participe</Link>
+            <Link to="/corpo-clinico">Equipe</Link>
+            <Link to="/participe">Contato</Link>
           </div>
 
           <div className="footer__col">
-            <h4>Para Participantes</h4>
-            <Link to="/participe">Quero Participar</Link>
-            <Link to="/pesquisas">Ver Pesquisas Abertas</Link>
+            <h4>Atendimento</h4>
+            <Link to="/participe">Entrar em Contato</Link>
             <Link to="/sobre">Credibilidade e Prêmios</Link>
-            <a href="https://wa.me/5531997805010" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <Link to="/corpo-clinico">Conheça a Equipe</Link>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
 
           <div className="footer__col">
             <h4>Contato</h4>
             <div className="footer__contact-item">
               <FiMapPin size={16} />
-              <span>Rua dos Otoni, 735 - 10º andar, Salas 1005 & 1006 - Santa Efigênia, Belo Horizonte - MG, 30150-274</span>
+              <span>{contact.addressFull}</span>
             </div>
             <div className="footer__contact-item">
               <FiPhone size={16} />
-              <span>(31) 99780-5010</span>
+              <span>{contact.phoneFixed} · {contact.phoneMobile}</span>
             </div>
             <div className="footer__contact-item">
               <FiMail size={16} />
-              <span>contato@cardresearch.org</span>
+              <span>{contact.email}</span>
             </div>
             <div className="footer__contact-item">
               <FiClock size={16} />
-              <span>Seg a Sex: 07:00 – 18:00</span>
+              <span>{contact.hours}</span>
             </div>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <p>&copy; {new Date().getFullYear()} CardResearch. Todos os direitos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} CardioLab — Pesquisa Clínica e Cardiologia · Dr. Gilmar Reis e Equipe. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

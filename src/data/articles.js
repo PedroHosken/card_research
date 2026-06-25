@@ -92,7 +92,7 @@ export const testimonials = [
     name: 'João P.',
     age: 65,
     study: 'Estudo Cardiovascular',
-    text: 'A equipe da CardResearch é muito profissional. Tive acesso a tratamentos de ponta e acompanhamento médico de excelência, tudo sem custo.',
+    text: 'A equipe da CardioLab é muito profissional. Tive acesso a tratamentos de ponta e acompanhamento médico de excelência, tudo sem custo.',
   },
   {
     id: 3,
@@ -130,24 +130,31 @@ export const news = [
   },
 ]
 
+// Para adicionar uma foto: coloque o arquivo em /public/images/ e
+// preencha o campo `photo` com o caminho (ex.: '/images/gilmar-reis.jpg').
+// Sem foto, é exibido um avatar com as iniciais automaticamente.
 export const teamMembers = [
   {
     id: 1,
     name: 'Dr. Gilmar Reis',
-    role: 'Diretor de Pesquisa',
-    bio: 'Líder do grupo TOGETHER Trial. Premiado com o David Sackett Award em 2022.',
+    role: 'Cardiologista · Pesquisador Clínico',
+    bio: 'Líder da equipe e do TOGETHER Trial. Primeiro brasileiro a receber o David Sackett Award (2022). Conduz o acompanhamento de pacientes com doenças cardiovasculares e outras condições clínicas.',
+    photo: '/images/dr-gilmar.jpg',
+    featured: true,
   },
   {
     id: 2,
     name: 'Equipe de Pesquisadores',
     role: 'Pesquisadores Clínicos',
-    bio: 'Time multidisciplinar com experiência em ensaios clínicos randomizados de grande escala.',
+    bio: 'Time multidisciplinar com experiência em ensaios clínicos randomizados de grande escala, seguindo rigorosos critérios éticos e científicos.',
+    photo: '',
   },
   {
     id: 3,
-    name: 'Equipe Administrativa',
+    name: 'Coordenação de Pesquisa',
     role: 'Gestão e Coordenação',
-    bio: 'Responsáveis pela coordenação logística e administrativa dos estudos.',
+    bio: 'Responsáveis pela coordenação logística, regulatória e administrativa dos estudos e pelo contato com os participantes.',
+    photo: '',
   },
 ]
 

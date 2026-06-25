@@ -1,15 +1,15 @@
 import { FaWhatsapp } from 'react-icons/fa'
+import { whatsappLink } from '../data/site'
 import './WhatsAppButton.css'
 
-const PHONE = '5531997805010'
-const MESSAGE = encodeURIComponent(
-  'Olá! Tenho interesse em participar de uma pesquisa clínica da CardResearch. Gostaria de mais informações.'
+const LINK = whatsappLink(
+  'Olá! Tenho interesse em participar de uma pesquisa clínica da CardioLab. Gostaria de mais informações.'
 )
 
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${PHONE}?text=${MESSAGE}`}
+      href={LINK}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-btn"
