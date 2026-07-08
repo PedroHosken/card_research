@@ -17,9 +17,9 @@ export const site = {
 export const contact = {
   phoneFixed: '(31) 3241-6574',
   phoneFixedHref: 'tel:+553132416574',
-  phoneMobile: '(31) 99831-5300',
-  phoneMobileHref: 'tel:+5531998315300',
-  whatsappNumber: '5531998315300',
+  phoneMobile: '(31) 98831-5300',
+  phoneMobileHref: 'tel:+5531988315300',
+  whatsappNumber: '5531988315300',
   email: 'coordpesq@cardresearch.org',
   emailHref: 'mailto:coordpesq@cardresearch.org',
   address: 'Santa Efigênia — Belo Horizonte, MG',

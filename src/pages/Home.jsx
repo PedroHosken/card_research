@@ -10,7 +10,6 @@ import {
   FiActivity,
   FiCheckCircle,
   FiChevronRight,
-  FiStar,
   FiClipboard,
   FiUserCheck,
   FiCalendar,
@@ -23,8 +22,7 @@ import {
   FiMapPin,
   FiInstagram,
 } from 'react-icons/fi'
-import { FaWhatsapp, FaQuoteLeft } from 'react-icons/fa'
-import { testimonials } from '../data/articles'
+import { FaWhatsapp } from 'react-icons/fa'
 import { contact, conditions, site, whatsappLink } from '../data/site'
 import Photo from '../components/Photo'
 import './Home.css'
@@ -43,36 +41,30 @@ const conditionIcons = {
 }
 
 const stats = [
-  { value: site.yearsActive, label: 'Anos de pesquisa clínica', icon: <FiActivity /> },
+  { value: site.yearsActive, label: 'Anos de experiência', icon: <FiActivity /> },
   { value: '2022', label: 'Prêmio David Sackett', icon: <FiAward /> },
-  { value: '10k+', label: 'Pacientes em estudos', icon: <FiUsers /> },
-  { value: '6+', label: 'Publicações no NEJM e Lancet', icon: <FiFileText /> },
+  { value: '10k+', label: 'Pacientes acompanhados', icon: <FiUsers /> },
+  { value: '6+', label: 'Publicações NEJM e Lancet', icon: <FiFileText /> },
 ]
 
 const benefits = [
   {
     icon: <FiHeart />,
     title: 'Acompanhamento Cardiológico',
-    desc: 'Equipe especializada acompanha de perto a saúde do coração durante todo o estudo.',
+    desc: 'Equipe especializada cuidando de perto da saúde do seu coração.',
     color: '#ef4444',
   },
   {
     icon: <FiDollarSign />,
     title: 'Sem Nenhum Custo',
-    desc: 'Exames, consultas e medicamentos do estudo são totalmente gratuitos para o participante.',
+    desc: 'Exames, consultas e medicamentos totalmente gratuitos.',
     color: '#10b981',
   },
   {
     icon: <FiShield />,
     title: 'Segurança e Ética',
-    desc: 'Estudos aprovados por Comitês de Ética e órgãos regulatórios, com rigor científico.',
+    desc: 'Protocolos aprovados por Comitês de Ética e órgãos regulatórios.',
     color: '#2a9fd6',
-  },
-  {
-    icon: <FiUsers />,
-    title: 'Contribua para a Ciência',
-    desc: 'Sua participação ajuda a desenvolver novos tratamentos e a salvar vidas no mundo todo.',
-    color: '#8b5cf6',
   },
 ]
 
@@ -80,20 +72,20 @@ const steps = [
   {
     icon: <FiClipboard />,
     step: '01',
-    title: 'Indique ou cadastre-se',
-    desc: 'Entre em contato pelo WhatsApp, telefone ou formulário com os dados básicos do paciente.',
+    title: 'Entre em contato',
+    desc: 'Pelo WhatsApp, telefone ou formulário — leva menos de um minuto.',
   },
   {
     icon: <FiUserCheck />,
     step: '02',
-    title: 'Avaliação Médica',
-    desc: 'Nossa equipe avalia o perfil e verifica se existe um protocolo de pesquisa adequado.',
+    title: 'Avaliação médica',
+    desc: 'Nossa equipe verifica se existe um protocolo adequado ao seu perfil.',
   },
   {
     icon: <FiCalendar />,
     step: '03',
-    title: 'Início do Estudo',
-    desc: 'Após aprovação, começa o acompanhamento médico completo e gratuito.',
+    title: 'Início do acompanhamento',
+    desc: 'Acompanhamento médico completo e gratuito com a nossa equipe.',
   },
 ]
 
@@ -111,10 +103,8 @@ export default function Home() {
               <span className="hero__highlight">acompanhamento cardiológico?</span>
             </h1>
             <p className="hero__subtitle">
-              Cuidamos do seu coração através da <strong>ciência</strong>, do{' '}
-              <strong>cuidado</strong> e da <strong>esperança</strong>. Há mais de 20 anos a
-              CardioLab acompanha pacientes com doenças cardiovasculares e outras condições
-              clínicas, com a equipe do Dr. Gilmar Reis. Identifique-se e fale com a gente.
+              Há mais de 20 anos a CardioLab, liderada pelo Dr. Gilmar Reis, cuida de pacientes
+              com doenças cardiovasculares — com ciência, cuidado e esperança.
             </p>
             <div className="hero__actions">
               <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn--lg">
@@ -126,7 +116,7 @@ export default function Home() {
             </div>
             <div className="hero__trust">
               <FiCheckCircle />
-              <span>100% gratuito · participação voluntária · acompanhamento médico</span>
+              <span>100% gratuito · participação voluntária</span>
             </div>
           </div>
 
@@ -138,10 +128,6 @@ export default function Home() {
               </div>
               <h3>{site.lead}</h3>
               <p className="hero__doctor-role">{site.leadRole}</p>
-              <p>
-                Líder da equipe e do TOGETHER Trial — primeiro brasileiro a receber o prêmio
-                David Sackett, o "Nobel" dos ensaios clínicos.
-              </p>
               <Link to="/corpo-clinico" className="btn btn-primary" style={{ width: '100%' }}>
                 Conheça a equipe <FiArrowRight />
               </Link>
@@ -160,16 +146,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Conditions — foco da indicação */}
+      {/* Conditions — identificação */}
       <section className="section conditions">
         <div className="container">
           <div className="conditions__header text-center">
             <span className="section-label" style={{ justifyContent: 'center' }}>Você se identifica?</span>
             <h2 className="section-title">Algum destes sinais faz parte da sua vida?</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Se você — ou alguém que você conhece — convive com alguma destas condições,
-              a nossa equipe pode ajudar. Veja se você se identifica:
-            </p>
           </div>
           <div className="conditions__grid">
             {conditions.map((c, i) => (
@@ -180,9 +162,9 @@ export default function Home() {
             ))}
           </div>
           <div className="conditions__cta">
-            <p>Se você se identificou com algum desses sinais, <strong>entre em contato conosco</strong> — é simples e gratuito.</p>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn--lg">
-              Quero falar com a equipe <FiArrowRight />
+            <p>Se identificou? <strong>Fale com a gente</strong> — é simples e gratuito.</p>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn--lg">
+              <FaWhatsapp /> Quero falar com a equipe
             </a>
           </div>
         </div>
@@ -193,13 +175,9 @@ export default function Home() {
         <div className="container">
           <div className="benefits__header text-center">
             <span className="section-label" style={{ justifyContent: 'center' }}>Por que a CardioLab?</span>
-            <h2 className="section-title">O que você recebe ao nos procurar</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Quem é acompanhado pela nossa equipe recebe cuidado médico de alto nível, sem custo,
-              e contribui diretamente para avanços na saúde de milhões de pessoas.
-            </p>
+            <h2 className="section-title">O que você recebe</h2>
           </div>
-          <div className="benefits__grid">
+          <div className="benefits__grid benefits__grid--3">
             {benefits.map((b, i) => (
               <div key={i} className="benefit-card fade-in">
                 <span className="benefit-card__icon" style={{ color: b.color, background: `${b.color}12` }}>
@@ -218,10 +196,7 @@ export default function Home() {
         <div className="container">
           <div className="text-center">
             <span className="section-label" style={{ justifyContent: 'center' }}>Como Funciona</span>
-            <h2 className="section-title">3 Passos Simples</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto 56px' }}>
-              O processo é simples, rápido e totalmente gratuito.
-            </p>
+            <h2 className="section-title" style={{ marginBottom: 56 }}>3 passos simples</h2>
           </div>
           <div className="steps__grid">
             {steps.map((s, i) => (
@@ -231,39 +206,6 @@ export default function Home() {
                 <h3 className="step-card__title">{s.title}</h3>
                 <p className="step-card__desc">{s.desc}</p>
                 {i < steps.length - 1 && <div className="step-card__arrow"><FiChevronRight /></div>}
-              </div>
-            ))}
-          </div>
-          <div className="how-it-works__cta text-center">
-            <Link to="/participe" className="btn btn-primary btn--lg">
-              Cadastre-se Agora <FiArrowRight />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section testimonials">
-        <div className="container">
-          <div className="text-center">
-            <span className="section-label" style={{ justifyContent: 'center' }}>Depoimentos</span>
-            <h2 className="section-title">O que Dizem Nossos Participantes</h2>
-          </div>
-          <div className="testimonials__grid">
-            {testimonials.map((t) => (
-              <div key={t.id} className="testimonial-card fade-in">
-                <FaQuoteLeft className="testimonial-card__quote" />
-                <p className="testimonial-card__text">{t.text}</p>
-                <div className="testimonial-card__author">
-                  <div className="testimonial-card__avatar">{t.name.charAt(0)}</div>
-                  <div>
-                    <strong>{t.name}</strong>
-                    <span>{t.age} anos • {t.study}</span>
-                  </div>
-                </div>
-                <div className="testimonial-card__stars">
-                  {[...Array(5)].map((_, i) => <FiStar key={i} />)}
-                </div>
               </div>
             ))}
           </div>
@@ -279,9 +221,8 @@ export default function Home() {
               <div>
                 <h2 className="trust-banner__title">Prêmio David Sackett 2022</h2>
                 <p className="trust-banner__desc">
-                  Primeiro grupo brasileiro a receber o prêmio mais importante da Medicina Baseada
-                  em Evidências — o "Nobel" dos ensaios clínicos. Suas informações estão nas
-                  melhores mãos.
+                  Primeiro grupo brasileiro a receber o "Nobel" dos ensaios clínicos.
+                  Você está nas melhores mãos.
                 </p>
               </div>
             </div>
@@ -290,7 +231,6 @@ export default function Home() {
               <div className="trust-banner__badges">
                 <span className="trust-badge">NEJM</span>
                 <span className="trust-badge">The Lancet</span>
-                <span className="trust-badge">Gates Research</span>
               </div>
             </div>
           </div>
@@ -304,14 +244,9 @@ export default function Home() {
             <div className="home-contact__info">
               <span className="section-label">Entre em Contato</span>
               <h2 className="section-title">Fale com a nossa equipe</h2>
-              <p className="home-contact__lead">
-                Nossa equipe poderá verificar se existe algum protocolo de pesquisa adequado ao
-                perfil do paciente. A participação é sempre voluntária e cada caso é cuidadosamente
-                avaliado pela equipe médica.
-              </p>
 
               <div className="home-contact__items">
-                <a className="home-contact__item" href={contact.phoneMobileHref}>
+                <a className="home-contact__item" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
                   <span className="home-contact__icon"><FaWhatsapp /></span>
                   <span>
                     <strong>WhatsApp</strong>
@@ -354,10 +289,9 @@ export default function Home() {
 
             <div className="home-contact__cta-card">
               <FiHeart className="home-contact__cta-icon" />
-              <h3>Sua indicação pode transformar a vida de alguém</h3>
+              <h3>Cuide de quem você ama — e de você</h3>
               <p>
-                Conhece alguém com problemas cardíacos, diabetes, colesterol elevado ou histórico
-                de infarto? Fale com a gente — é rápido e gratuito.
+                Fale com a gente hoje. É rápido, gratuito e pode transformar a vida de alguém.
               </p>
               <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn--lg" style={{ width: '100%' }}>
                 <FaWhatsapp /> Falar no WhatsApp

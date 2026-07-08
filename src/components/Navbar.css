@@ -12,10 +12,20 @@
 }
 
 .navbar--scrolled {
-  background: rgba(10, 22, 40, 0.95);
+  background: rgba(1, 35, 60, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Com o menu aberto, o header não pode ter backdrop-filter:
+   no Chrome ele vira "containing block" e prende o overlay fixed
+   à barra do header em vez da tela inteira. */
+.navbar--menu-open {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
 .navbar__inner {
@@ -56,86 +66,100 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-.navbar__phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 8px;
-  padding: 8px 12px;
+.navbar__cta {
+  margin-left: 12px;
+  padding: 10px 20px;
   font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-  border-radius: var(--radius-sm);
 }
 
-.navbar__phone:hover {
-  color: white;
+/* Telefone: só aparece dentro do menu mobile */
+.navbar__phone {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .navbar__phone svg {
   color: var(--color-accent);
 }
 
-.navbar__cta {
-  margin-left: 8px;
-  padding: 10px 22px;
-  font-size: 0.85rem;
-}
-
 .navbar__toggle {
   display: none;
   color: white;
   z-index: 1100;
-  padding: 4px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
 }
 
-/* Esconde o telefone do desktop em telas médias para não quebrar */
-@media (max-width: 1080px) {
-  .navbar__phone {
-    display: none;
-  }
+.navbar__toggle:active {
+  background: rgba(255, 255, 255, 0.1);
 }
 
+/* ==================== MOBILE ==================== */
 @media (max-width: 900px) {
+  .navbar--menu-open,
+  .navbar--menu-open.navbar--scrolled {
+    background: transparent;
+  }
+
   .navbar__toggle {
     display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .navbar__nav {
     position: fixed;
-    inset: 0;
-    background: linear-gradient(160deg, #01233c 0%, #013a63 100%);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: linear-gradient(165deg, #01233c 0%, #014375 100%);
     flex-direction: column;
     justify-content: center;
-    gap: 8px;
-    padding: 80px 24px 40px;
+    align-items: center;
+    gap: 6px;
+    padding: calc(var(--header-height) + 16px) 24px 40px;
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
     overflow-y: auto;
   }
 
   .navbar__nav--open {
     opacity: 1;
-    pointer-events: all;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .navbar__link {
-    font-size: 1.25rem;
-    padding: 14px 24px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 15px 24px;
+    border-radius: var(--radius-md);
+  }
+
+  .navbar__link--active {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .navbar__cta {
+    width: 100%;
+    max-width: 320px;
+    margin: 20px 0 0;
+    padding: 15px 24px;
+    font-size: 1rem;
   }
 
   .navbar__phone {
     display: inline-flex;
-    margin: 12px 0 0;
-    font-size: 1rem;
-  }
-
-  .navbar__cta {
-    margin: 16px 0 0;
-    padding: 14px 32px;
-    font-size: 1rem;
+    margin-top: 18px;
   }
 }
